@@ -22,3 +22,5 @@ jobs:
           cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with: {name: Sur-APK, path: android/app/build/outputs/apk/debug/app-debug.apk}
+        
+      - run: keytool -list -v -keystore debug.keystore -storepass android | grep SHA1
