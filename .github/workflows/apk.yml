@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 21}
       - run: |
+          mv "sur-icon-192 (1).png" sur-icon-192.png
           mkdir www && cp index.html sur-icon-192.png www/
           echo '{"appId":"com.ashish.sur","appName":"Sur","webDir":"www"}' > capacitor.config.json
           npm install
